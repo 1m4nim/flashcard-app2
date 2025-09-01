@@ -1,69 +1,54 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 単語帳アプリ
+このプロジェクトは、React、TypeScript、およびMaterial-UI（MUI）を使用して開発されたシンプルな単語帳（フラッシュカード）アプリケーションです。
 
-Currently, two official plugins are available:
+単語の追加、編集、削除機能に加え、登録した単語を使ったクイズモードも備えています。データはブラウザのローカルストレージに保存されるため、ページを閉じてもデータは保持されます。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 主な機能
+- 単語の管理: 単語と意味の追加、既存の単語の編集、削除が可能です。
 
-## Expanding the ESLint configuration
+- 永続化: ユーザーが追加したデータは、ブラウザのローカルストレージに自動的に保存されます。
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- クイズモード: 登録された単語を使って、ランダムに出題されるクイズに挑戦できます。
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- 通常のクイズ（単語 → 意味）と、リバースクイズ（意味 → 単語）の切り替えが可能です。
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- クイズ終了後には正答率が表示されます。
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- レスポンシブデザイン: PCとスマートフォンの両方で快適に利用できるよう、Material-UIのレスポンシブ機能に対応しています。
+
+## 🛠️ 使用技術
+React: UI構築のためのJavaScriptライブラリ
+
+TypeScript: 静的型付けによるコードの安全性と保守性の向上
+
+Material-UI (MUI): GoogleのMaterial Designに基づいたUIコンポーネントライブラリ
+
+Git / GitHub: バージョン管理
+
+## 📦 インストールと実行方法
+リポジトリをクローンします。
+```
+git clone git@github.com:1m4nim/flashcard-app2.git
+cd flashcard-app2
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+必要なパッケージをインストールします。
 ```
+npm install
+```
+
+開発サーバーを起動します.
+```
+npm run dev
+```
+これで、ブラウザでアプリケーションにアクセスできます。
+
+## 💡 今後の改善点
+- 異なるカテゴリ（例：TOEIC, 英検）に単語を分類する機能
+
+- クイズの難易度設定
+
+- ユーザーインターフェースのさらなる改善とアニメーションの追加
+
+- 単語の音声読み上げ機能の追加
