@@ -52,3 +52,5 @@ npm run dev
 - ユーザーインターフェースのさらなる改善とアニメーションの追加
 
 - 単語の音声読み上げ機能の追加
+
+https://flashcard-app2-two.vercel.app/
